@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리집 자산</title>
+<meta name="theme-color" content="#0F766E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="우리집 자산">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#F2F5F1;color:#1C2421;font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px max(24px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:36px 28px;display:flex;flex-direction:column;gap:18px;text-align:center}
+img{width:88px;height:88px;margin:0 auto;border-radius:22px}
+h1{margin:0;font-family:'Gowun Dodum',sans-serif;font-weight:400;font-size:32px}
+p{margin:0;color:#4A5551}
+.go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#0F766E;color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;width:100%}
+.sub{min-height:48px;border-radius:12px;border:1px solid #D7DAE0;background:#fff;font:inherit;font-weight:600;width:100%}
+.guide{text-align:left;background:#F2F5F1;border-radius:14px;padding:14px 16px;font-size:14px;color:#33403B}
+.guide b{color:#0F766E}
+small{color:#6B7570}
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/icon.svg" alt="">
+  <h1>우리집 자산</h1>
+  <p>둘이 함께 보는 자산 · 가계부</p>
+  <a class="go" id="open" href="#">우리집 들어가기</a>
+  <button class="sub" id="install" type="button" hidden>홈 화면에 앱으로 설치</button>
+  <div class="guide" id="guide"></div>
+  <small>Google 계정으로 로그인한 뒤 열립니다. 등록된 계정만 들어갈 수 있습니다.</small>
+</main>
+<script>
+{
+  // 배포 후 Apps Script 웹앱 /exec 주소로 바꿉니다.
+  const EXEC_URL = 'https://script.google.com/macros/s/AKfycbwJ5ANAu7gqp6ofCRyQWg4jlodSfS6nVuz8OSg9b92xvoTaiI4g0C_acyveT58FHapv4Q/exec';
+  const open = document.getElementById('open'), ins = document.getElementById('install'), guide = document.getElementById('guide');
+  open.href = EXEC_URL;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone && EXEC_URL.indexOf('REPLACE') < 0) location.replace(EXEC_URL);
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua), inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  guide.innerHTML = inApp ? '<b>카카오톡 · 네이버 앱 안에서는 설치가 안 됩니다.</b><br>오른쪽 위 메뉴 › <b>다른 브라우저로 열기</b>를 누른 뒤 다시 시도하세요.'
+    : ios ? '<b>아이폰</b>: Safari 아래쪽 공유 버튼 › <b>홈 화면에 추가</b>'
+    : '<b>안드로이드 · PC</b>: 아래 버튼이 보이면 눌러 설치하세요. 안 보이면 브라우저 메뉴 › <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>';
+  let ev = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; ins.hidden = false; });
+  ins.onclick = async () => { if (!ev) return; ev.prompt(); await ev.userChoice; ev = null; ins.hidden = true; };
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
