@@ -18,3 +18,12 @@
 - **Instruction**: 전부 진행 (배포 포함).
 - **Changes**: Apps Script 프로젝트 `우리집 자산` (1GqGranE4F7m6BcGiRJ0ej_MHiW1V63UOT0je3vV5TjF2ikLm-E4-RoYx) 생성, Code.gs · Index.html 반영(gzip 전송, SHA-1 3131fc90… 일치), 웹 앱 버전 1 배포(실행 = 액세스하는 사용자, 액세스 = Google 계정 모든 사용자): https://script.google.com/macros/s/AKfycbwJ5ANAu7gqp6ofCRyQWg4jlodSfS6nVuz8OSg9b92xvoTaiI4g0C_acyveT58FHapv4Q/exec. 앱 설치 입구 index.html에 /exec 주소 반영. git 프록시 · gh 쓰기 차단 → GitHub 커넥터로 텍스트 파일만 업로드(코드 원본은 Apps Script 편집기, 품질포털과 같은 방식).
 - **Result & Status**: 첫 접속 OAuth 승인은 사용자 직접 클릭 대기. 대기: installTriggers 1회 실행(고정 거래 자동 등록), GitHub Pages 켜기(Settings › Pages › main / root), 배우자 계정 추가.
+
+## [2026-12-01 21:30] v1.1.0 — 모바일 최적화 · 고정 거래 자동 등록 가동
+- **Instruction**: 멈췄던 작업 이어서 진행 + 모바일에서 그래프 · 글자 깨짐 없이 최적화.
+- **Changes**:
+  - Index.html(SHA-1 5f8f0a5a…): 표 모바일 카드(열별 제목 · 우측 금액 · 보조 줄 지정, 합계 행 압축) — 계좌 · 추이 · 거래 · 고정 · 예산 · 목표 · 사용자 · 변경기록. 상단 소유자 · 단위 버튼 가로 스크롤, 거래 입력은 FAB(+). 하단 탭 4개 + 더보기 시트, 묶음 메뉴 하위 탭. KPI 2열(순자산 카드 전체 폭), 가계부 · 예산 · 목표 3칸 요약. 그래프: 추이 선 높이 축소, 유동성 막대 라벨 16% 이상만 · 점 범례, 손익 목록 변동순 · 무변동 접기, 트리맵 라벨 말줄임 + 모바일 '큰 계좌 순' 막대. 접속 화면 모바일 압축(제목 30px, 통계 한 줄). 계좌 표 0% 수익률 · 전월 대비 '-' 숨김.
+  - Code.gs: APP_VERSION 1.1.0.
+  - 웹 앱 버전 2 배포(같은 /exec 주소, 설명 'v1.1.0 모바일 최적화').
+  - fixedAutoTick 편집기 실행 → 거래 탭에 2026-12 고정 거래 16건 등록(F00~F15, TV는 21일자). 이전에는 installTriggers만 실행되어 등록이 없었음. 매일 06:00 트리거 설치 완료.
+- **Result & Status**: 360/375px 전 페이지 가로 넘침 없음 · JS 오류 0, 실제 웹앱 375px 확인(홈 · 가계부 카드). 남은 일: 빠른 입력 날짜 칸 좁은 화면에서 끝자리 잘림(경미), GitHub Pages 켜기, 잘못 생성된 Google 문서 '우리집 자산 (웹앱)' 삭제 여부 확인.
